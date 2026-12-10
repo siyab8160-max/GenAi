@@ -3,5 +3,4 @@
 __pycache__/
 chroma_db/
 .streamlit/secrets.toml
-data/bhagavad-gita-as-it-is.pdf
 data/verses.csv

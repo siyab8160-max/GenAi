@@ -4,7 +4,7 @@ A small RAG chatbot that searches Bhagavad Gita verse translations for passages 
 
 ## How it works
 
-1. Put a copy of the book PDF at `data/bhagavad-gita-as-it-is.pdf`.
+1. The authorized book PDF is included at `data/bhagavad-gita-as-it-is.pdf`.
 2. `extract_pdf.py` extracts verse translations into `data/verses.csv`.
 3. `ingest.py` creates local `all-MiniLM-L6-v2` embeddings and saves verses and citations in Chroma (`chroma_db/`).
 4. `rag.py` embeds a user's concern locally, retrieves the four closest verses, then sends the concern and passages to Gemini to write the response.
@@ -22,7 +22,7 @@ cp .env.example .env
 # Edit .env and set GEMINI_API_KEY
 ```
 
-Place the PDF at `data/bhagavad-gita-as-it-is.pdf`, then build the corpus and local index:
+Build the corpus and local index from the included PDF:
 
 ```bash
 python3 extract_pdf.py
@@ -45,4 +45,4 @@ streamlit run app.py
 
 ## Data and safety
 
-The repository includes only `data/verses.example.csv`, an empty template. The PDF and extracted verse text are excluded because the book is copyrighted; use them only within the rights that apply to your copy and do not redistribute without permission. The chatbot is a reflective reading aid, not therapy or medical care. It cannot diagnose, and it should not replace trusted human support.
+The PDF is included with the user's confirmation of redistribution rights. The repository includes only `data/verses.example.csv`, an empty template; extracted verse text remains local in `data/verses.csv`. The chatbot is a reflective reading aid, not therapy or medical care. It cannot diagnose, and it should not replace trusted human support.

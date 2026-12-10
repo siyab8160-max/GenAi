@@ -1,0 +1,9 @@
+pypdf
+pandas
+openpyxl
+python-dotenv
+langchain-text-splitters
+langchain-core
+langchain-google-genai
+langchain-community
+faiss-cpu

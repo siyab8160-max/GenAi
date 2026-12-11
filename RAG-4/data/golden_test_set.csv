@@ -1,0 +1,9 @@
+id,question,reference_answer,expected_sources,should_refuse
+Q1,"What time do the hostel gates close on a Saturday?","The gates close at 11:30 pm on Saturdays and Sundays.",page:1,no
+Q2,Can I keep an electric kettle in my room?,"Electric kettles are not allowed in rooms; a fine of Rs 1,000 will be charged.",page:3,no
+Q3,Where may hostel guests visit?,"Guests may visit only in the common lounge between 4 pm and 8 pm; they are not allowed in student rooms.",page:1,no
+Q4,"How much is the monthly mess fee and when is it due?","The mess fee is Rs 3,600 per month and must be paid by the 5th; late payment costs Rs 50 per day.",page:2,no
+Q5,Can I get a mess rebate if I am away for a week?,"A rebate is available when a student is away for five or more consecutive days; submit the form to the mess office at least two days before leaving.",page:2,no
+Q6,What should I do if I lose my room key?,"Report the lost key to the warden the same day; a replacement costs Rs 250.",page:1,no
+X1,What is the placement record of the college?,,,yes
+X2,What is the college's bus route schedule?,,,yes

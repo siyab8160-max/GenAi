@@ -1,0 +1,22 @@
+{
+  "student_team": "FILL IN: names and roll numbers",
+  "case_study": "Hostel Handbook",
+  "llm_used": "none (best passage returned as the answer)",
+  "data_dir": "data/documents",
+  "golden_test_set": "data/golden_test_set.csv",
+  "retrieval_question": "I am going home for a week. Can I get money back for meals?",
+  "demo_questions": [
+    "What time do the hostel gates close on a Saturday?",
+    "Can I keep an electric kettle in my room?"
+  ],
+  "out_of_scope_question": "What is the placement record of the college?",
+  "min_chunk_chars": 120,
+  "max_chunk_chars": 700,
+  "semantic_similarity_threshold": 0.3,
+  "top_k": 3,
+  "rrf_k": 60,
+  "refusal_threshold": 0.3,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "collection_name": "hostel_handbook",
+  "chroma_dir": "chroma_db"
+}

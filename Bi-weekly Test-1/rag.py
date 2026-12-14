@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import hashlib
+import logging
 import math
 import os
 import re
@@ -231,7 +232,20 @@ def answer(question: str) -> dict:
     best_dist = candidates[0][0]
     chosen = [item for item in candidates if item[0] <= best_dist + 0.10][:2]
     sources = list(dict.fromkeys(f"page {item[2]['page']} ({item[2]['chunk_id']})" for item in chosen))
-    generated = _generate_grounded_answer(question, list(dict.fromkeys(item[1] for item in chosen)))
+    contexts = list(dict.fromkeys(item[1] for item in chosen))
+    try:
+        generated = _generate_grounded_answer(question, contexts)
+    except Exception as exc:
+        # Gemini quotas and transient service errors should not prevent answers
+        # when the retrieved PDF already contains an exact supporting excerpt.
+        excerpts = [excerpt for context in contexts if (excerpt := _grounded_excerpt(question, context))]
+        if not excerpts:
+            raise
+        logging.warning(
+            "Gemini unavailable (%s); returning an extractive answer from retrieved PDF text.",
+            type(exc).__name__,
+        )
+        generated = " ".join(dict.fromkeys(excerpts)) if excerpts else "[not found]"
     if generated == "[not found]":
         return {"answer": generated, "sources": []}
     return {"answer": generated, "sources": sources}

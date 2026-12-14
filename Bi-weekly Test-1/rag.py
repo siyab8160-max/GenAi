@@ -20,7 +20,7 @@ COLLECTION = "titancloud_runbook"
 EMBEDDING_DIM = 384
 CHUNK_SIZE = 900
 CHUNK_OVERLAP = 140
-GENERATION_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+GENERATION_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 STOP_WORDS = {
     "a", "an", "and", "are", "at", "be", "for", "from", "how", "in",

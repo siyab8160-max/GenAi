@@ -15,7 +15,7 @@ cp .env.example .env
 python3 run_assessment.py
 ```
 
-Alternatively, export `GEMINI_API_KEY` in the shell. The key is never stored in source code or committed; `.env` is ignored by Git. `GEMINI_MODEL` optionally changes the model name (default: `gemini-3.8-flash`).
+Alternatively, export `GEMINI_API_KEY` in the shell. The key is never stored in source code or committed; `.env` is ignored by Git. `GEMINI_MODEL` optionally changes the model name (default: `gemini-3.5-flash-lite`).
 
 ## RAG architecture and workflow
 

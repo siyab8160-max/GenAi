@@ -235,3 +235,28 @@ def answer(question: str) -> dict:
     if generated == "[not found]":
         return {"answer": generated, "sources": []}
     return {"answer": generated, "sources": sources}
+
+
+def main() -> None:
+    """Interactive question loop for direct use with ``python rag.py``."""
+    print("TitanCloud Runbook RAG. Enter a question, or press Enter / type 'q' to quit.")
+    while True:
+        try:
+            question = input("\nQuestion: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("\nGoodbye.")
+            return
+        if not question or question.casefold() in {"q", "quit", "exit"}:
+            print("Goodbye.")
+            return
+        try:
+            result = answer(question)
+            print(f"Answer: {result['answer']}")
+            if result["sources"]:
+                print(f"Sources: {', '.join(result['sources'])}")
+        except Exception as exc:
+            print(f"Could not answer this question: {type(exc).__name__}: {exc}")
+
+
+if __name__ == "__main__":
+    main()

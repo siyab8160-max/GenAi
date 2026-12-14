@@ -26,7 +26,11 @@ Alternatively, export `GEMINI_API_KEY` in the shell. The key is never stored in 
 5. **Retrieval:** the question embedding queries ChromaDB using cosine distance. Only the top relevant PDF chunks are passed to Gemini.
 6. **Grounded generation:** Gemini receives only retrieved PDF excerpts and the question. It must copy the shortest supporting sentence(s) verbatim or return exactly `[not found]`. A local substring check prevents non-verbatim output from being returned. Sources are provided as `page N (chunk_id)`.
 
-The required callable is implemented in `rag.py`:
+Run `python3 rag.py` to enter questions interactively. Submit a question at the
+`Question:` prompt; press Enter on an empty prompt or type `q` to quit. Each
+answer prints its source page and chunk ID.
+
+The required callable is also available in `rag.py`:
 
 ```python
 from rag import answer

@@ -1,0 +1,22 @@
+$ python3 run_assessment.py
+Indexed 100 chunks from the assigned PDF into persistent ChromaDB.
+
+Q1: What monthly uptime is guaranteed, and what service credit applies at 99.2% uptime?
+Answer: TitanCloud guarantees a 99.95% monthly uptime Service Level Agreement (SLA) across all production multi-AZ clusters. 99.00% to 99.49% uptime (including 99.2%): 25% service credit
+Sources: page 9 (p9-c1)
+
+Q2: What service credit applies when monthly uptime is below 99.00%?
+Answer: Below 99.00% uptime: 50% service credit
+Sources: page 9 (p9-c1)
+
+Q3: What is the maximum permitted PostgreSQL replication lag before failover?
+Answer: AUTOMATIC FAILOVER THRESHOLD: The maximum permitted replication lag threshold is strictly 45 seconds.
+Sources: page 22 (p22-c1)
+
+Q4: How many consecutive health probes above the replication lag threshold trigger failover?
+Answer: If replication lag exceeds 45 seconds across three consecutive 5-second health probes, the Patroni consensus controller automatically fences the degraded node and initiates failover to the healthy standby.
+Sources: page 22 (p22-c1)
+
+Q5: Who receives the escalation if a P0 alert remains unacknowledged for 15 minutes?
+Answer: 3. If the alert remains unacknowledged for 15 minutes total (10 minutes after L2 page), it automatically escalates to the VP of Infrastructure.
+Sources: page 41 (p41-c1)
